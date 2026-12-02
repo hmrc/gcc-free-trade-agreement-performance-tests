@@ -30,6 +30,8 @@ object helper extends ServicesConfiguration {
 
   // URLs
   val authURL: String    = baseUrlFor("auth-login-stub") + "/auth-login-stub/gg-sign-in"
-  val baseURL: String    = baseUrlFor("gcc-free-trade-agreement") // TO-DO: VERIFY NAME
-  val serviceURL: String = s"$baseURL/xxx" // TO-DO: GET REDIRECT URL
+  val baseURL: String    = baseUrlFor(
+    "gcc-free-trade-agreement-frontend"
+  ) // TO-DO: Change to 'preferential_origin_data_proxy' when calls implemented with BackEnd.
+  val serviceURL: String = s"$baseURL/gcc-free-trade-agreement-frontend"
 }
