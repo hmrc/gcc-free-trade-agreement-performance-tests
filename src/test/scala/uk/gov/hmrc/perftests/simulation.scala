@@ -19,6 +19,6 @@ package uk.gov.hmrc.perftests
 import uk.gov.hmrc.perftests.steps._
 
 // Run all Step files.
-class simulation extends exampleSteps {
-  runSimulation() 
+class simulation extends searchPODResultsSteps {
+  runSimulation()
 }

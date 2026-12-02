@@ -17,10 +17,17 @@
 package uk.gov.hmrc.perftests.steps
 
 import uk.gov.hmrc.performance.simulation.PerformanceTestRunner
-import uk.gov.hmrc.perftests.requests.{exampleRequests}
+import uk.gov.hmrc.perftests.requests.{authWizRequests, searchPODResultsRequests}
 
-trait exampleSteps extends PerformanceTestRunner {
-    setup("example-journey", "Example Journey 1: GET example page.").withRequests(
-        exampleRequests.getExamplePage
+trait searchPODResultsSteps extends PerformanceTestRunner {
+    setup("search-PODResults", "Journey 1: Search for a POD").withRequests(
+        // AuthWiz
+        authWizRequests.getAuthWiz,
+        authWizRequests.postAuthWiz,
+        authWizRequests.getIndexPage,
+
+        // POD Search & Results
+        searchPODResultsRequests.getSearchPage,
+        // searchPODResultsRequests.postSearchPage TO-DO: When POST is implemented.
     )
 }

@@ -21,10 +21,17 @@ import io.gatling.http.Predef._
 import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.perftests.helper._
 
-object exampleRequests {
-    def getExamplePage: HttpRequestBuilder =
-        http("GET: Navigate to the example page")
-        .get("https://www.scalatest.org/user_guide")
+object searchPODResultsRequests {
+    def getSearchPage: HttpRequestBuilder =
+        http("GET: Navigate to the search page")
+        .get(s"$serviceURL/search")
         .header("Cookie", authCookie)
         .check(status.is(200))
+    
+    def postSearchPage: HttpRequestBuilder =
+        http("POST: Navigate to the search page")
+        .post(s"$serviceURL/search")
+        .formParam("csrfToken", "#{csrfToken}")
+        .formParam("value", "POD111111000000")
+        .check(status.is(303))
 }
